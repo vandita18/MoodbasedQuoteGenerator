@@ -4,24 +4,12 @@ const newQuoteBtn = document.getElementById("new-quote");
 const moodSelect = document.getElementById("mood");
 const container = document.getElementById("quote-container");
 
-// API URLs by mood
-const apiURLs = {
-  inspirational: "//api.quotable.io/random?tags=inspirational",
-  funny: "//api.quotable.io/random?tags=humorous",
-  life: "//api.quotable.io/random?tags=life",
-  love: "//api.quotable.io/random?tags=love",
-  technology: "//api.quotable.io/random?tags=technology",
-  happy: "//api.quotable.io/random?tags=happiness",
-  sad: "//api.quotable.io/random?tags=sadness"
-};
-
 // Fetch random quote
 async function getQuote() {
   const mood = moodSelect.value;
-  const url = apiURLs[mood];
 
   try {
-    const response = await fetch(url);
+    const response = await fetch(`/api/quote?mood=${encodeURIComponent(mood)}`);
     const data = await response.json();
     quoteText.textContent = `"${data.content}"`;
     authorText.textContent = `- ${data.author}`;
